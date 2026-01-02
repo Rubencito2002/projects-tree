@@ -1,0 +1,73 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: grid;
+  place-content: center;
+  background: #000014;
+  perspective: 900px;
+  overflow: hidden;
+}
+
+/* Árbol completo */
+.tree {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  animation: spin 16s linear infinite;
+  transform: translateY(200px);
+}
+
+/* Luces del árbol */
+.tree span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px white,
+    0 0 15px white;
+
+  /* FORMA DE ÁRBOL DE NAVIDAD */
+  --height: calc(var(--i) * 3.5px);
+  --radius: calc((180 - var(--i)) * 1.1px);
+
+  transform:
+    rotateY(calc(var(--i) * 19deg))
+    translateY(calc(var(--height) * -1))
+    translateZ(var(--radius));
+
+  /* ✨ ENCENDIDO PROGRESIVO */
+  animation:
+    fadeIn 2.5s ease forwards,
+    twinkle 2s infinite alternate;
+  animation-delay: calc(var(--i) * 0.02s);
+}
+
+/* Encendido */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Parpadeo suave */
+@keyframes twinkle {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+/* Rotación */
+@keyframes spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
